@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SmartDiet">
+<meta name="theme-color" content="#f6f5fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0a10" media="(prefers-color-scheme: dark)">
+<title>SmartDiet</title>
+<link rel="stylesheet" href="src/styles/main.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+</head>
+<body>
+<div id="app"><main><div class="ctr" id="boot"><p class="mut">A carregar…</p></div></main></div>
+
+<!-- Mostra erros no ecrã em vez de ficar tudo preto -->
+<script>
+function showFatal(m) {
+  var a = document.getElementById('app');
+  a.innerHTML = '<main><div class="card"><div class="card-title">Erro ao iniciar</div>'
+    + '<p style="color:var(--r);word-break:break-word">' + String(m).replace(/</g, '&lt;') + '</p></div></main>';
+}
+window.addEventListener('error', function (e) { showFatal(e.message || 'Erro ao carregar um ficheiro.'); });
+window.addEventListener('unhandledrejection', function (e) { showFatal((e.reason && e.reason.message) || e.reason); });
+setTimeout(function () {
+  if (document.getElementById('boot')) {
+    showFatal('A app não arrancou. Confirma que a pasta "src" foi enviada para o GitHub (junto ao index.html) e carrega em Ctrl+F5.');
+  }
+}, 8000);
+</script>
+
+<script type="module" src="src/js/main.js"></script>
+</body>
+</html>
