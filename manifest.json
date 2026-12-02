@@ -1,18 +1,14 @@
 {
   "name": "SmartDiet",
   "short_name": "SmartDiet",
-  "start_url": "./index.html",
+  "start_url": "/SmartDiet/",
+  "scope": "/SmartDiet/",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "icone-mobile.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icone-mobile.png",
+      "src": "/SmartDiet/icone-mobile.png?v=5",
       "sizes": "512x512",
       "type": "image/png"
     }
