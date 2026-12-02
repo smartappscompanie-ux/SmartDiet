@@ -1,6 +1,6 @@
 {
   "name": "SmartDiet",
-  "short_name": "App",
+  "short_name": "SmartDiet",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
